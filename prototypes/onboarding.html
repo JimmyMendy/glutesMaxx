@@ -1,0 +1,325 @@
+<title>GlutesMaxx Onboarding</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and confident, written for women who lift or want to
+   IDEA a fitting-room mirror check: one honest look, then a plan built around it
+   PICTURE a back-view glute map split into zones; the weakest zone glows cherry
+   COLOUR deep plum ground, blush, cherry accent, cream ink; blush ground in light mode
+   TYPE Fraunces (soft, curvy) for headlines + Figtree for everything else
+   LAYOUT iPhone-sized column; on wide screens shown inside a phone frame */
+:root{color-scheme:light dark;
+--page:light-dark(#F7DDE3,#1A0920);
+--bg:light-dark(#FFF1F3,#2B1233);
+--surface:light-dark(#FFFFFF,#3A1B43);
+--line:light-dark(#EFC6D0,#5A3263);
+--ink:light-dark(#2B1233,#FFF4F1);
+--muted:light-dark(#76465F,#DDBDC9);
+--blush:light-dark(#F3B8C4,#F6C9D0);
+--accent:light-dark(#CF1B53,#FF4F7B);
+--on-accent:light-dark(#FFFFFF,#2B1233);
+--good:light-dark(#E7A9B8,#B9849A);
+--frame:light-dark(#2B1233,#0C030F)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1rem/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.stage{height:100%;display:grid;place-items:center}
+.phone{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden}
+.status{display:none}
+@media(min-width:600px) and (min-height:720px){
+.phone{width:390px;height:min(844px,calc(100% - 40px));border-radius:52px;box-shadow:0 0 0 11px var(--frame),0 30px 80px -20px rgb(0 0 0 / .45)}
+.status{display:flex;position:absolute;top:0;left:0;right:0;height:50px;padding:16px 34px 0;justify-content:space-between;font:600 .95rem Figtree;z-index:5;pointer-events:none}
+.status i{width:25px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative}
+.status i::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
+.phone .screen{padding-top:50px}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.screen.enter{animation:in .32s cubic-bezier(.2,.8,.2,1)}
+.screen.back{animation:inb .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateX(24px);opacity:0}}
+@keyframes inb{from{transform:translateX(-24px);opacity:0}}
+.top{display:flex;align-items:center;gap:8px;padding:6px 20px 6px 8px;min-height:56px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:22px;cursor:pointer;flex:none}
+.icon:focus-visible,.opt:focus-visible,.cta:focus-visible,.ghost:focus-visible,.plan:focus-visible,.link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.icon svg{width:24px;height:24px}
+.track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.track b{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .35s}
+.body{flex:1;overflow-y:auto;padding:8px 24px 16px;display:flex;flex-direction:column}
+.foot{padding:10px 24px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+h1{font:640 2rem/1.08 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 72;letter-spacing:-.02em;margin:8px 0 10px}
+h1.big{font-size:2.5rem}
+h1:focus{outline:none}
+.why{color:var(--muted);margin:0 0 22px;font-size:1rem}
+.small{font-size:.875rem;color:var(--muted)}
+.center{text-align:center}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:64px;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+.opt[aria-checked=true],.opt[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+.opt .t{font-weight:600;font-size:1.0625rem;display:block}
+.opt .s{font-size:.875rem;color:var(--muted);display:block}
+.opt .tx{flex:1}
+.mark{width:24px;height:24px;border-radius:12px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.multi .mark{border-radius:7px}
+.opt[aria-checked=true] .mark,.opt[aria-pressed=true] .mark{background:var(--accent);border-color:var(--accent)}
+.mark svg{width:14px;height:14px;color:var(--on-accent);opacity:0}
+.opt[aria-checked=true] .mark svg,.opt[aria-pressed=true] .mark svg{opacity:1}
+.cta{min-height:56px;border:0;border-radius:28px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.0625rem;cursor:pointer;padding:12px 20px}
+.cta:disabled{background:var(--line);color:var(--muted);cursor:default}
+.ghost{min-height:50px;border:1.5px solid var(--line);border-radius:25px;background:none;font-weight:600;cursor:pointer;padding:10px 20px}
+.link{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:10px;font-size:.875rem}
+.fig{width:100%;display:block}
+.fig text{font:600 12px Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.z{transition:fill .5s}
+.zw{fill:var(--accent);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.seg{display:inline-flex;align-self:center;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:3px;margin-bottom:18px}
+.seg button{border:0;background:none;min-height:38px;padding:0 18px;border-radius:18px;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--blush);color:#2B1233}
+.wheels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wheels.one{grid-template-columns:1fr;max-width:200px;margin:0 auto;width:100%}
+.wl{font-weight:600;color:var(--muted);text-align:center;font-size:.875rem;margin-bottom:6px}
+.wheel{position:relative;height:220px}
+.wheel::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line)}
+.wheel ul{position:relative;list-style:none;margin:0;padding:88px 0;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
+.wheel ul::-webkit-scrollbar{display:none}
+.wheel li{height:44px;line-height:44px;text-align:center;scroll-snap-align:center;font-size:1.25rem;font-variant-numeric:tabular-nums;cursor:pointer}
+.wheel li.on{font-weight:700}
+.field{width:100%;font:600 1.75rem Fraunces,Georgia,serif;text-align:center;border:0;border-bottom:2px solid var(--line);background:none;color:var(--ink);padding:12px 4px;outline:none}
+.field:focus{border-color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:52px;bottom:-8px;width:2px;background:var(--line)}
+.num{width:40px;height:40px;border-radius:20px;background:var(--blush);color:#2B1233;display:grid;place-items:center;font:700 1.0625rem Fraunces,serif}
+.steps b{display:block;font-size:1.0625rem}
+.steps span{color:var(--muted);font-size:.9375rem}
+.checks{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--surface);border-radius:16px;border:1.5px solid var(--line)}
+.tick{width:26px;height:26px;border-radius:13px;background:var(--blush);color:#2B1233;display:grid;place-items:center;flex:none}
+.tick svg{width:15px;height:15px}
+.privacy{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--blush) 22%,transparent)}
+.privacy svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--accent)}
+.cam{position:relative;flex:1;min-height:300px;border-radius:26px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+.cam img,.cam>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .guide{position:absolute;inset:0;width:100%;height:100%}
+.cam .tag{position:absolute;left:12px;top:12px;background:var(--bg);border-radius:14px;padding:6px 12px;font-weight:600;font-size:.875rem}
+.ring{position:relative;width:min(200px,52vw);aspect-ratio:1;margin:4px auto 6px;border-radius:50%;padding:7px;background:conic-gradient(var(--accent) var(--p,0%),var(--line) 0)}
+.ring>div{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:var(--surface)}
+.ring img,.ring>div>svg{width:100%;height:100%;object-fit:cover;display:block}
+.scanline{position:absolute;left:0;right:0;height:3px;background:var(--accent);box-shadow:0 0 18px 4px var(--accent);animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:8%}to{top:90%}}
+.blur{filter:blur(7px);user-select:none}
+.overall{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:4px 0 14px}
+.overall b{font:700 2.75rem Fraunces,serif}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zc{padding:12px 14px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line)}
+.zc .n{font-weight:600;font-size:.9375rem}
+.zc .v{font:700 1.75rem Fraunces,serif;display:block;margin:2px 0 6px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;background:var(--good);border-radius:3px}
+.zc.weak{border-color:var(--accent)}
+.zc.weak .bar b{background:var(--accent)}
+.zc .warn{color:var(--accent);font-weight:600;font-size:.8125rem;margin-top:6px;display:block}
+.pct{font:700 5rem/1 Fraunces,serif;text-align:center;margin-top:24px;font-variant-numeric:tabular-nums}
+.built{list-style:none;padding:0;margin:22px 0 0;display:grid}
+.built li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);opacity:.3;transition:opacity .3s}
+.built li.on{opacity:1}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tiles div{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 10px;font-weight:600;font-size:.875rem}
+.tiles span{display:block;color:var(--muted);font-weight:400;font-size:.8125rem}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:20px;padding:20px 14px 14px;cursor:pointer}
+.plan[aria-checked=true]{border:2.5px solid var(--accent)}
+.plan .badge{position:absolute;top:-11px;left:14px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.75rem;padding:3px 10px;border-radius:10px}
+.plan .p{font:700 1.375rem Fraunces,serif;display:block;margin:4px 0 2px}
+.plan .s{color:var(--muted);font-size:.8125rem}
+.timeline{list-style:none;margin:6px 0 18px;padding:0;display:grid;gap:12px}
+.timeline li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.dot{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--blush);color:#2B1233}
+.dot svg{width:16px;height:16px}
+.timeline b{display:block}
+.timeline span{color:var(--muted);font-size:.875rem}
+.fine{font-size:.8125rem;color:var(--muted);text-align:center;margin:0}
+.links{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.welcome{background:radial-gradient(120% 70% at 50% 30%,color-mix(in srgb,var(--blush) 30%,var(--bg)),var(--bg) 70%)}
+.wordmark{font:700 1.375rem Fraunces,serif;font-variation-settings:"SOFT" 100;text-align:center;margin:8px 0 0}
+.warnbox{margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--accent);font-size:.9375rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="stage"><div class="phone" id="phone"><div class="status" aria-hidden="true"><span>9:41</span><i></i></div></div></div>
+
+<script>
+{
+const I={
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ZONES=[['shelf','Upper glute'],['side','Side glute'],['proj','Projection'],['lower','Lower glute'],['sym','Symmetry'],['whr','Waist-to-hip']];
+const ZN=Object.fromEntries(ZONES);
+const A={goal:null,age:27,cm:165,kg:62,imperial:false,freq:null,act:null,guide:null,block:[],place:null,name:'',photo:{back:null,side:null},skipped:false,plan:'year',under18:false};
+const S=[
+{id:'welcome'},
+{id:'goal',t:'single',key:'goal',title:'What do you want from your glutes?',why:'Your goal sets your calories and how fast your weights go up.',opts:[['grow','Grow bigger glutes','Small calorie surplus, heavy lifting'],['lift','Lift and round','Build shape while staying lean'],['hipdips','Fill out hip dips','Extra side glute work'],['tone','Tone and strengthen','Firmer and stronger, same size']]},
+{id:'why'},
+{id:'age'},
+{id:'body'},
+{id:'freq',t:'single',key:'freq',title:'How often do you train glutes now?',why:'This sets a weekly amount of work you can recover from.',opts:[['0','0 to 1 times a week','Just starting'],['2','2 to 3 times a week','Building a habit'],['4','4 or more times a week','Already committed']]},
+{id:'radar1'},{id:'radar2'},
+{id:'act',t:'single',key:'act',title:'How active are you outside workouts?',why:'Steps and daily movement change how much you need to eat.',opts:[['1.2','Mostly sitting','Desk job, little walking'],['1.375','Lightly active','On my feet some of the day'],['1.55','Active','Lots of walking or a physical job'],['1.725','Very active','On the move most of the day']]},
+{id:'guide',t:'single',key:'guide',title:'What guides your glute training right now?',why:'This shows us what your current routine is missing.',opts:[['social','Videos on social media'],['pt','A personal trainer'],['app','Another programme or app'],['none','Nothing, I make it up']]},
+{id:'block',t:'multi',key:'block',title:'What has been holding you back?',why:'Pick as many as you like. Your plan tackles each one.',opts:[['nogrow',"I train but they don't grow"],['quads','My quads or lower back take over'],['which',"I don't know which exercises work"],['protein',"I don't eat enough protein"],['motiv','I lose motivation after a few weeks'],['time',"I don't have much time"]]},
+{id:'place',t:'single',key:'place',title:'Where will you train?',why:'Every exercise in your plan will use what you actually have.',opts:[['gym','Gym','Machines, cables and free weights'],['home','Home','Bodyweight and dumbbells'],['bands','Home with bands','Resistance bands and a mat'],['mix','Mix of both','Gym days and home days']]},
+{id:'summary'},{id:'name'},{id:'scanintro'},
+{id:'capBack',view:'back'},{id:'capSide',view:'side'},
+{id:'analyzing'},{id:'teaser'},{id:'projection'},{id:'builder'},{id:'ready'},{id:'paywall'},{id:'done'}];
+const NOBAR=['welcome','analyzing','builder','ready','paywall','done','capBack','capSide'];
+const NOBACK=['welcome','analyzing','builder','done'];
+let idx=0,hist=[],timers=[];
+const phone=document.getElementById('phone');
+
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function scores(){
+  let r=hash((A.name||'x')+A.kg+A.cm+A.goal);const rnd=()=>(r=r*16807%2147483647)/2147483647;
+  let weak=A.goal==='hipdips'?'side':A.block.includes('quads')?'shelf':['shelf','lower','side','proj'][Math.floor(rnd()*4)];
+  const sc={};ZONES.forEach(([k])=>sc[k]=Math.round(67+rnd()*17));sc[weak]=Math.round(52+rnd()*10);
+  const overall=Math.round(Object.values(sc).reduce((a,b)=>a+b)/6);return{sc,weak,overall};
+}
+function plan(){
+  const bmr=10*A.kg+6.25*A.cm-5*A.age-161,f=+(A.act||1.375);
+  const add={grow:250,lift:0,hipdips:150,tone:0}[A.goal||'lift'];
+  return{kcal:Math.round((bmr*f+add)/10)*10,protein:Math.round(A.kg*1.8),sessions:{0:2,2:3,4:4}[A.freq||'2'],ex:{gym:16,home:12,bands:12,mix:16}[A.place||'gym'],place:{gym:'the gym',home:'home',bands:'bands at home',mix:'gym and home'}[A.place||'gym']};
+}
+const nameOr=()=>A.name?esc(A.name):'You';
+
+function gluteMap(weak,labels=true){
+  const z=k=>`class="z ${k===weak?'zw':''}" style="${k===weak?'':'fill:color-mix(in srgb,var(--blush) 55%,var(--surface))'}"`;
+  return `<svg class="fig" viewBox="0 0 300 250" role="img" aria-label="Back view of the glutes divided into zones${weak?', '+ZN[weak]+' highlighted':''}">
+  <defs><clipPath id="lobes"><ellipse cx="117" cy="140" rx="42" ry="48"/><ellipse cx="183" cy="140" rx="42" ry="48"/></clipPath></defs>
+  <path d="M100 6C97 45 72 75 64 115C57 150 62 195 76 248H140C143 216 147 201 150 197C153 201 157 216 160 248H224C238 195 243 150 236 115C228 75 203 45 200 6Z" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <g clip-path="url(#lobes)"><rect x="60" y="88" width="180" height="104" fill="color-mix(in srgb,var(--blush) 30%,var(--surface))"/>
+  <rect x="60" y="88" width="180" height="34" ${z('shelf')}/><rect x="60" y="160" width="180" height="32" ${z('lower')}/></g>
+  <ellipse cx="74" cy="128" rx="12" ry="30" ${z('side')}/><ellipse cx="226" cy="128" rx="12" ry="30" ${z('side')}/>
+  <path d="M150 104Q147 150 150 190" fill="none" stroke="var(--line)" stroke-width="2"/>
+  ${labels?`<text x="150" y="80" text-anchor="middle">Upper glute</text><text x="150" y="214" text-anchor="middle">Lower glute</text>
+  <text x="6" y="70">Side glute</text><path d="M40 76L68 104" stroke="var(--muted)" stroke-width="1.5"/>`:''}</svg>`;
+}
+function radar(vals,col,label){
+  const cx=150,cy=128,R=88,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v]};
+  const grid=[.33,.66,1].map(s=>`<polygon points="${ZONES.map((_,i)=>pt(i,s).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`).join('');
+  const poly=vals.map((v,i)=>pt(i,v).join(',')).join(' ');
+  const lab=ZONES.map(([,n],i)=>{const[x,y]=pt(i,1.2);return `<text x="${x}" y="${y+4}" text-anchor="${Math.abs(x-cx)<5?'middle':x>cx?'start':'end'}">${n}</text>`}).join('');
+  return `<svg class="fig" viewBox="-30 0 360 256" role="img" aria-label="${label}">${grid}<polygon points="${poly}" fill="color-mix(in srgb,${col} 30%,transparent)" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>${vals.map((v,i)=>`<circle cx="${pt(i,v)[0]}" cy="${pt(i,v)[1]}" r="5" fill="${col}"/>`).join('')}${lab}</svg>`;
+}
+function sample(view){
+  const body=view==='side'
+   ?`<path d="M178 70c-6 40-22 70-24 110 6 30 30 44 36 70l-6 160h-30l-4-150c-6-26-26-50-20-84 4-40 20-70 18-106z" fill="#3B1446"/><path d="M178 70c-4 26-12 46-18 60h-28c4-20 8-40 6-60z" fill="#F6C9D0"/>`
+   :`<path d="M140 70h80c4 40-4 60-6 76 14 22 26 60 20 100l-18 164h-30l-6-150-6 150h-30l-18-164c-6-40 6-78 20-100-2-16-10-36-6-76z" fill="#3B1446"/><path d="M140 70h80c2 30-2 52-6 72h-62c-6-20-14-42-12-72z" fill="#F6C9D0"/>`;
+  return `<svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample photo, ${view} view"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DCE0"/><stop offset="1" stop-color="#E4C2C9"/></linearGradient></defs><rect width="360" height="480" fill="url(#wall)"/><rect y="400" width="360" height="80" fill="#CFA9B2"/><circle cx="${view==='side'?170:180}" cy="40" r="26" fill="#B98572"/>${body}</svg>`;
+}
+const photoHTML=v=>A.photo[v]?`<img src="${A.photo[v]}" alt="Your ${v} photo">`:sample(v);
+
+function head(s){
+  const back=NOBACK.includes(s.id)?'<span style="width:44px"></span>':`<button class="icon" data-act="back" aria-label="Back">${I.back}</button>`;
+  if(NOBAR.includes(s.id))return `<div class="top">${back}</div>`;
+  const q=S.filter(x=>!NOBAR.includes(x.id)),n=q.findIndex(x=>x.id===s.id)+1;
+  return `<div class="top">${back}<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${q.length}" aria-valuenow="${n}" aria-label="Progress"><b style="width:${n/q.length*100}%"></b></div></div>`;
+}
+const foot=(label,dis=false,extra='')=>`<div class="foot">${extra}<button class="cta" data-act="next" ${dis?'disabled':''}>${label}</button></div>`;
+function wheel(id,items,sel,lbl){return `<div><div class="wl">${lbl}</div><div class="wheel"><ul id="${id}" tabindex="0" aria-label="${lbl}">${items.map((t,i)=>`<li data-i="${i}" class="${i===sel?'on':''}">${t}</li>`).join('')}</ul></div></div>`}
+
+function view(s){
+  const {sc,weak,overall}=scores(),p=plan();
+  switch(s.id){
+  case 'welcome':return `<div class="body welcome" style="justify-content:center"><p class="wordmark">GlutesMaxx</p><div style="max-width:300px;margin:18px auto 8px;width:100%">${gluteMap('side',false)}</div><h1 class="big center">Find your weak zone. Build the shape you want.</h1><p class="why center">A 10-second scan shows which part of your glutes is holding you back, then builds your training around it.</p></div>${foot('Get started',false)}`;
+  case 'why':return `${head(s)}<div class="body"><h1>We find the zone that's holding your shape back</h1><p class="why">Then most of your sets go there, while everything else keeps up.</p><div style="max-width:320px;margin:auto;width:100%">${gluteMap('side')}</div></div>${foot('Continue')}`;
+  case 'age':{const ages=Array.from({length:58},(_,i)=>i+18);return `${head(s)}<div class="body"><h1>How old are you?</h1><p class="why">Age changes your calorie needs. Body scans are for adults 18 and over.</p><div class="wheels one">${wheel('w-age',ages,A.age-18,'Age')}</div><div style="text-align:center"><button class="link" data-act="u18">I'm under 18</button></div>${A.under18?'<p class="warnbox" role="alert">GlutesMaxx body scans are only for adults. Ask a parent or coach about training that suits your age.</p>':''}</div>${foot('Continue',A.under18)}`}
+  case 'body':{const m=!A.imperial;
+    const hs=m?Array.from({length:61},(_,i)=>i+140):Array.from({length:25},(_,i)=>{const t=55+i;return `${Math.floor(t/12)}′ ${t%12}″`});
+    const ws=m?Array.from({length:111},(_,i)=>(i+40)+' kg'):Array.from({length:221},(_,i)=>(i+90)+' lb');
+    const hi=m?A.cm-140:Math.round(A.cm/2.54)-55,wi=m?A.kg-40:Math.round(A.kg*2.2046)-90;
+    return `${head(s)}<div class="body"><h1>Height and weight</h1><p class="why">This sets your calories, protein and how your scores are read.</p><div class="seg" role="group" aria-label="Units"><button data-act="units" data-v="0" aria-pressed="${A.imperial}">ft / lb</button><button data-act="units" data-v="1" aria-pressed="${m}">cm / kg</button></div><div class="wheels">${wheel('w-h',hs.map(x=>m?x+' cm':x),hi,'Height')}${wheel('w-w',ws,wi,'Weight')}</div></div>${foot('Continue')}`}
+  case 'radar1':return `${head(s)}<div class="body"><h1>Most routines leave one zone behind</h1><p class="why">Squats and lunges mostly hit the same areas, so the gaps stay gaps.</p>${radar([.85,.38,.6,.8,.45,.7],'var(--accent)','Uneven glute profile with weak side glute and symmetry')}</div>${foot('Continue')}`;
+  case 'radar2':return `${head(s)}<div class="body"><h1>Your plan trains the gaps first</h1><p class="why">Weekly sets are shifted towards your weakest zones until your shape evens out.</p>${radar([.9,.86,.88,.9,.85,.87],'var(--blush)','Balanced glute profile after targeted training')}</div>${foot('Continue')}`;
+  case 'summary':return `${head(s)}<div class="body"><h1>Here's how your plan works</h1><p class="why">Four parts, all set from your answers.</p><ol class="steps"><li><span class="num">1</span><div><b>${A.goal==='grow'?'Calories set for growth':'Calories set for your goal'}</b><span>${A.goal==='grow'?'A small surplus so muscle has something to build with.':'Enough to build shape without gaining fat.'}</span></div></li><li><span class="num">2</span><div><b>Targeted glute training</b><span>More sets for your weakest zone, picked for ${p.place}.</span></div></li><li><span class="num">3</span><div><b>Weights that go up</b><span>Small increases each week, logged for you.</span></div></li><li><span class="num">4</span><div><b>A scan every 2 weeks</b><span>See your zone scores change, not just the scale.</span></div></li></ol></div>${foot('Continue')}`;
+  case 'name':return `${head(s)}<div class="body"><h1>What should we call you?</h1><p class="why">Your plan will be made out in your name.</p><label for="nm" class="small">First name</label><input id="nm" class="field" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="24" placeholder="Your first name" value="${esc(A.name)}"></div>${foot('Continue',!A.name.trim())}`;
+  case 'scanintro':return `${head(s)}<div class="body"><h1>${nameOr()}, let's scan your glutes</h1><p class="why">Two photos, back and side. It takes about 10 seconds.</p><ul class="checks">${['Wear fitted leggings or shorts','Stand in bright, even light','Prop your phone at hip height, or ask a friend','Take one photo from behind, then one from the side'].map(t=>`<li><span class="tick">${I.check}</span>${t}</li>`).join('')}</ul><div class="privacy">${I.lock}<span class="small" style="color:var(--ink)">Your photos are private. They're only used to score your scan, and you can delete them at any time.</span></div></div><div class="foot"><button class="cta" data-act="next">Start scan</button><button class="ghost" data-act="skip">Skip for now</button></div>`;
+  case 'capBack':case 'capSide':{const v=s.view,has=A.photo[v]!==null;
+    const guide=v==='back'?`<path d="M130 40h100c6 50-6 70-8 90 18 30 30 70 22 110l-16 210M130 40c-6 50 6 70 8 90-18 30-30 70-22 110l16 210" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="10 8"/>`:`<path d="M175 30c-6 50-24 80-26 120 6 34 34 50 40 80l-8 220M175 30c-20 40-30 90-28 150" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="10 8"/>`;
+    return `${head(s)}<div class="body"><h1 style="font-size:1.6rem">${v==='back'?'Photo 1 of 2: from behind':'Photo 2 of 2: from the side'}</h1><p class="why" style="margin-bottom:14px">${v==='back'?'Stand with feet hip-width apart and line up with the outline.':'Turn to your left and stand tall. This shows projection.'}</p><div class="cam">${has?photoHTML(v):''}${has?'':`<svg class="guide" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${guide}</svg>`}<span class="tag">${has?'Looks good':v==='back'?'Back view':'Side view'}</span></div></div>
+    <div class="foot">${has?`<button class="cta" data-act="next">Use this photo</button><button class="ghost" data-act="retake">Retake</button>`:`<label class="cta" style="display:grid;place-items:center" for="file">Take or upload photo</label><input id="file" type="file" accept="image/*" capture="environment" hidden><button class="ghost" data-act="sample">Use a sample photo</button>`}</div>`}
+  case 'analyzing':return `<div class="top"></div><div class="body" style="justify-content:center"><div class="ring" style="--p:0%" id="ring"><div>${photoHTML('back')}<span class="scanline"></span></div></div><h1 class="center">Scanning your glutes</h1><p class="why center" id="stage" aria-live="polite">Finding your hips and waist</p></div>`;
+  case 'teaser':return `${head(s)}<div class="body"><h1 class="center">Here's where you stand</h1><div class="ring" style="--p:${overall}%"><div>${photoHTML('back')}</div></div><div class="overall"><b class="blur" aria-hidden="true">${overall}</b><span class="small">overall score</span></div><div class="zones">${ZONES.map(([k,n])=>k===weak?`<div class="zc weak"><span class="n">${n}</span><span class="v">${sc[k]}</span><div class="bar"><b style="width:${sc[k]}%"></b></div><span class="warn">Holding you back</span></div>`:`<div class="zc"><span class="n">${n}</span><span class="v blur" aria-label="Locked">${sc[k]}</span><div class="bar"><b style="width:${sc[k]}%"></b></div></div>`).join('')}</div><p class="small center" style="margin-top:14px">Your full breakdown unlocks with your plan.</p></div>${foot('See my plan')}`;
+  case 'projection':{const from=A.skipped?60:sc[weak],to=Math.min(from+14,90),W=320,H=190,pad=34;
+    const pts=Array.from({length:13},(_,w)=>{const v=from+(to-from)*(1-Math.exp(-w/5))/(1-Math.exp(-12/5));return[pad+w*(W-pad-10)/12,H-28-(v-50)/(100-50)*(H-50)]});
+    const d='M'+pts.map(p=>p.join(',')).join('L');
+    return `${head(s)}<div class="body"><h1>Your next 12 weeks</h1><p class="why">${A.skipped?'Your weakest zone':esc(ZN[weak])}, if you train ${p.sessions} times a week and hit your protein.</p>
+    <svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="Projected score rising from ${from} to about ${to} over 12 weeks"><path d="${d}L${pts[12][0]},${H-28}L${pad},${H-28}Z" fill="color-mix(in srgb,var(--accent) 18%,transparent)"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3"/>${pts.filter((_,i)=>i%2===0).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5"/>`).join('')}<line x1="${pad}" x2="${W-10}" y1="${H-28}" y2="${H-28}" stroke="var(--line)"/><text x="${pad}" y="${H-8}">Now</text><text x="${W-10}" y="${H-8}" text-anchor="end">Week 12</text><text x="${pts[0][0]+6}" y="${pts[0][1]-10}">${from}</text><text x="${pts[12][0]}" y="${pts[12][1]-12}" text-anchor="end">about ${to}</text></svg>
+    <p class="small">Each circle is a scan check-in. This is an estimate: shape changes usually show after 8 to 12 weeks of steady training, and everyone moves at a different pace.</p></div>${foot('Build my plan')}`}
+  case 'builder':{const items=[A.skipped?'Balancing all 6 zones until your first scan':`Targeting your ${ZN[weak].toLowerCase()}, your weakest zone`,`${p.kcal.toLocaleString()} calories and ${p.protein} g protein a day`,`${p.ex} exercises picked for ${p.place}`,`${p.sessions} sessions a week`,'A scan every 2 weeks',`${nameOr()}'s plan is ready`];
+    return `<div class="top"></div><div class="body"><div class="pct" id="pct" aria-live="polite">0%</div><p class="center small">Building your plan</p><div class="track" style="margin-top:14px;flex:none"><b id="pbar" style="width:0"></b></div><ul class="built">${items.map(t=>`<li><span class="tick">${I.check}</span>${t}</li>`).join('')}</ul></div>`}
+  case 'ready':return `<div class="top"></div><div class="body"><h1 class="center">${nameOr()}, your plan is ready</h1><div class="ring" style="--p:${A.skipped?0:overall}%"><div>${A.skipped?gluteMap(null,false):photoHTML('back')}</div></div><div class="overall"><b class="blur" aria-hidden="true">${A.skipped?'--':overall}</b><span class="small">overall score</span></div><div style="max-width:260px;margin:0 auto;width:100%">${gluteMap(A.skipped?null:weak,false)}</div><div class="tiles"><div>Workouts<span>${p.sessions} a week</span></div><div>Nutrition<span>${p.kcal.toLocaleString()} kcal</span></div><div>Scans<span>Every 2 weeks</span></div></div></div>${foot('Unlock my plan')}`;
+  case 'paywall':{const y=A.plan==='year';return `<div class="top"><button class="icon" data-act="close" aria-label="Close">${I.x}</button></div><div class="body" style="padding-top:0"><h1>${nameOr()}, try your plan free for 3 days</h1><ul class="timeline"><li><span class="dot">${I.star}</span><div><b>Today</b><span>Full access: your zone scores, workouts and nutrition.</span></div></li><li><span class="dot">${I.bell}</span><div><b>Day 2</b><span>We remind you before your trial ends.</span></div></li><li><span class="dot">${I.card}</span><div><b>Day 3</b><span>You're charged £39.99 for the year, unless you cancel before.</span></div></li></ul>
+    <div class="plans" role="radiogroup" aria-label="Choose a plan"><button class="plan" role="radio" data-act="plan" data-v="year" aria-checked="${y}"><span class="badge">3 days free</span><span class="small" style="color:var(--ink);font-weight:600">Yearly</span><span class="p">£39.99</span><span class="s">£0.77 a week</span></button><button class="plan" role="radio" data-act="plan" data-v="week" aria-checked="${!y}"><span class="small" style="color:var(--ink);font-weight:600">Weekly</span><span class="p">£6.99</span><span class="s">a week, no trial</span></button></div></div>
+    <div class="foot"><p class="fine">${y?'3 days free, then £39.99 a year. Cancel anytime in Settings.':'£6.99 a week, renews weekly. Cancel anytime in Settings.'}</p><button class="cta" data-act="buy">${y?'Start free trial':'Subscribe for £6.99 a week'}</button><div class="links"><button class="link" data-act="restore">Restore purchases</button><button class="link">Terms</button><button class="link">Privacy</button></div></div>`}
+  case 'done':return `<div class="top"></div><div class="body" style="justify-content:center"><h1 class="center">${A.outcome||'Prototype ends here'}</h1><p class="why center">In the real app, this is where the App Store purchase sheet appears, then the home screen opens with ${nameOr()}'s plan.</p><div style="max-width:260px;margin:0 auto;width:100%">${gluteMap(A.skipped?null:weak,false)}</div></div>${foot('Start again')}`;
+  }
+  if(s.t==='single'||s.t==='multi'){const multi=s.t==='multi',v=A[s.key];
+    return `${head(s)}<div class="body"><h1>${s.title}</h1><p class="why">${s.why}</p><div class="opts ${multi?'multi':''}" role="${multi?'group':'radiogroup'}" aria-label="${s.title}">${s.opts.map(([k,t,sub])=>{const on=multi?v.includes(k):v===k;return `<button class="opt" data-act="opt" data-v="${k}" ${multi?`aria-pressed="${on}"`:`role="radio" aria-checked="${on}"`}><span class="tx"><span class="t">${t}</span>${sub?`<span class="s">${sub}</span>`:''}</span><span class="mark">${I.check}</span></button>`}).join('')}</div></div>${foot('Continue',multi?!v.length:!v)}`}
+}
+
+function render(dir='enter'){
+  timers.forEach(clearTimeout);timers=[];
+  const s=S[idx],el=document.createElement('section');
+  el.className='screen '+dir;el.setAttribute('aria-label',s.id);el.innerHTML=view(s);
+  phone.querySelector('.screen')?.remove();phone.appendChild(el);
+  wire(s,el);
+  const h=el.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function go(i,dir='enter'){if(dir==='enter')hist.push(idx);idx=i;render(dir)}
+const at=id=>S.findIndex(x=>x.id===id);
+function next(){go(idx+1)}
+
+function bindWheel(el,id,onPick){const ul=el.querySelector('#'+id);if(!ul)return;const on=ul.querySelector('.on');ul.scrollTop=on?on.offsetTop-88:0;
+  let t;ul.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(ul.scrollTop/44);ul.querySelectorAll('li').forEach((li,j)=>li.classList.toggle('on',j===i));onPick(i)},90)});
+  ul.addEventListener('click',e=>{const li=e.target.closest('li');if(li)ul.scrollTo({top:li.offsetTop-88,behavior:'smooth'})});
+  ul.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ul.scrollBy({top:e.key==='ArrowDown'?44:-44,behavior:'smooth'})}});}
+
+function wire(s,el){
+  if(s.id==='age')bindWheel(el,'w-age',i=>A.age=i+18);
+  if(s.id==='body'){bindWheel(el,'w-h',i=>A.cm=A.imperial?Math.round((i+55)*2.54):i+140);bindWheel(el,'w-w',i=>A.kg=A.imperial?Math.round((i+90)/2.2046):i+40)}
+  if(s.id==='name'){const f=el.querySelector('#nm'),b=el.querySelector('.cta');f.addEventListener('input',()=>{A.name=f.value.trim();b.disabled=!A.name});f.addEventListener('keydown',e=>{if(e.key==='Enter'&&A.name)next()})}
+  const file=el.querySelector('#file');if(file)file.addEventListener('change',()=>{const f=file.files[0];if(f){A.photo[s.view]=URL.createObjectURL(f);render('')}});
+  if(s.id==='analyzing'){const st=['Finding your hips and waist','Measuring upper and lower glute','Checking left and right balance','Scoring 6 zones'],ring=el.querySelector('#ring'),lab=el.querySelector('#stage');
+    st.forEach((t,i)=>timers.push(setTimeout(()=>{lab.textContent=t;ring.style.setProperty('--p',(i+1)*25+'%')},i*900)));timers.push(setTimeout(next,3800))}
+  if(s.id==='builder'){const pct=el.querySelector('#pct'),bar=el.querySelector('#pbar'),li=[...el.querySelectorAll('.built li')];let v=0;
+    const tick=()=>{v=Math.min(100,v+2);pct.textContent=v+'%';bar.style.width=v+'%';li.forEach((l,i)=>l.classList.toggle('on',v>=(i+1)*100/li.length-1));if(v<100)timers.push(setTimeout(tick,55));else timers.push(setTimeout(next,900))};tick()}
+}
+
+phone.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const s=S[idx],a=b.dataset.act;
+  if(a==='back'){if(hist.length){idx=hist.pop();render('back')}}
+  else if(a==='next'){if(s.id==='done'){Object.assign(A,{goal:null,freq:null,act:null,guide:null,block:[],place:null,name:'',photo:{back:null,side:null},skipped:false,plan:'year',outcome:null});hist=[];idx=0;render()}else{if(s.id==='scanintro')A.skipped=false;next()}}
+  else if(a==='opt'){const v=b.dataset.v;if(s.t==='multi'){const arr=A[s.key];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);b.setAttribute('aria-pressed',i<0);el().querySelector('.cta').disabled=!arr.length}
+    else{A[s.key]=v;b.parentElement.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked',o===b));el().querySelector('.cta').disabled=false}}
+  else if(a==='units'){A.imperial=b.dataset.v==='0';render('')}
+  else if(a==='u18'){A.under18=!A.under18;render('')}
+  else if(a==='skip'){A.skipped=true;go(at('projection'))}
+  else if(a==='sample'){A.photo[s.view]='';render('')}
+  else if(a==='retake'){A.photo[s.view]=null;render('')}
+  else if(a==='plan'){A.plan=b.dataset.v;render('')}
+  else if(a==='buy'){A.outcome=A.plan==='year'?'Free trial started':'Subscribed';go(at('done'))}
+  else if(a==='close'){A.outcome='Paywall closed';go(at('done'))}
+  else if(a==='restore'){A.outcome='No purchases to restore';go(at('done'))}
+});
+const el=()=>phone.querySelector('.screen');
+render();
+}
+</script>
