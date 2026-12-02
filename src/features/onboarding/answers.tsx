@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
-import type { Frequency, Goal, Place } from '@/lib/plan';
+import { computePlan, type Frequency, type Goal, type Place } from '@/lib/plan';
+import type { ScanResult } from '@/lib/scores';
 
 export interface Answers {
   goal?: Goal;
@@ -15,6 +16,10 @@ export interface Answers {
   blockers: string[];
   place?: Place;
   name: string;
+  photos: { back?: string; side?: string };
+  scan?: ScanResult;
+  skippedScan: boolean;
+  billing: 'year' | 'week';
 }
 
 const initial: Answers = {
@@ -24,6 +29,9 @@ const initial: Answers = {
   imperial: false,
   blockers: [],
   name: '',
+  photos: {},
+  skippedScan: false,
+  billing: 'year',
 };
 
 interface Ctx {
@@ -53,3 +61,22 @@ export function useAnswers() {
   if (!ctx) throw new Error('useAnswers must be used inside AnswersProvider');
   return ctx;
 }
+
+/** Plan numbers from the current answers, with sensible defaults for anything skipped. */
+export function planFrom(a: Answers) {
+  return computePlan({
+    goal: a.goal ?? 'lift',
+    age: a.age,
+    heightCm: a.heightCm,
+    weightKg: a.weightKg,
+    activity: Number(a.activity ?? 1.375),
+    frequency: a.frequency ?? '2',
+    place: a.place ?? 'gym',
+  });
+}
+
+export const PLACE_LABEL: Record<Place, string> = { gym: 'the gym', home: 'home', bands: 'bands at home', mix: 'gym and home' };
+export const displayName = (a: Answers) => a.name.trim() || 'You';
+
+/** Real photo URI, or undefined for none / the development sample (drawn as an illustration). */
+export const photoUri = (u?: string) => (u && u !== 'sample' ? u : undefined);

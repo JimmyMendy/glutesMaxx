@@ -32,6 +32,14 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "GlutesMaxx uses your photos only to score your glute scan. They stay private and you can delete them at any time.",
+          "cameraPermission": "GlutesMaxx uses the camera to take your back and side scan photos. They stay private and you can delete them at any time.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

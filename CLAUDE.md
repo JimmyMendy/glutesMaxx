@@ -9,7 +9,10 @@ iPhone-first fitness app for women: an AI scan of back and side photos scores si
 - `src/features/onboarding/` - answers state (`answers.tsx`) and the ordered step list with copy (`steps.ts`).
 - `src/components/ui.tsx` - shared UI: `AppText`, buttons, `OptionCard`, `StepScreen`, `Stepper`.
 - `src/constants/theme.ts` - colours (light and dark), fonts, spacing. Never hard-code colours in screens except `#2B1233` text on blush.
+- `src/app/onboarding/` - scan flow after the quiz: `scan-intro`, `capture` (back, then side), `analyzing`, `results`, `projection`, `building`, `ready`, `paywall`. `src/app/home.tsx` is a placeholder for the tab app.
+- `src/components/graphics.tsx` - SVG glute map, radar, photo ring, pose guide, projection chart.
 - `src/lib/plan.ts` - calorie, protein and session calculations, unit tested in `plan.test.ts`.
+- `src/lib/scores.ts` - zones, scan results and projection. `placeholderScan` is a stand-in for the AI scan and must be replaced before launch.
 
 ## Commands
 

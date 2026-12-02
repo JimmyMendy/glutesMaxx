@@ -11,12 +11,12 @@ type ChoiceKey = 'goal' | 'frequency' | 'activity' | 'guide' | 'place';
 export type Step =
   | { id: string; kind: 'single'; key: ChoiceKey; title: string; why: string; options: Option[] }
   | { id: string; kind: 'multi'; key: 'blockers'; title: string; why: string; options: Option[] }
-  | { id: string; kind: 'age' | 'body' | 'name' | 'summary' | 'scan' };
+  | { id: string; kind: 'info'; graphic: 'map' | 'radarWeak' | 'radarBalanced'; title: string; why: string }
+  | { id: string; kind: 'age' | 'body' | 'name' | 'summary' };
 
 /**
- * Onboarding order after the welcome screen. Copy matches prototypes/onboarding.html.
- * Still to build: the "why it works" and radar screens (need react-native-svg),
- * the two-photo scan, analysis, teaser, projection, plan builder and paywall.
+ * Quiz order after the welcome screen. Copy matches prototypes/onboarding.html.
+ * After the last step the flow continues with the scan screens in src/app/onboarding/.
  */
 export const STEPS: Step[] = [
   {
@@ -30,6 +30,11 @@ export const STEPS: Step[] = [
       { value: 'tone', label: 'Tone and strengthen', sub: 'Firmer and stronger, same size' },
     ],
   },
+  {
+    id: 'why', kind: 'info', graphic: 'map',
+    title: "We find the zone that's holding your shape back",
+    why: 'Then most of your sets go there, while everything else keeps up.',
+  },
   { id: 'age', kind: 'age' },
   { id: 'body', kind: 'body' },
   {
@@ -41,6 +46,16 @@ export const STEPS: Step[] = [
       { value: '2', label: '2 to 3 times a week', sub: 'Building a habit' },
       { value: '4', label: '4 or more times a week', sub: 'Already committed' },
     ],
+  },
+  {
+    id: 'routines', kind: 'info', graphic: 'radarWeak',
+    title: 'Most routines leave one zone behind',
+    why: 'Squats and lunges mostly hit the same areas, so the gaps stay gaps.',
+  },
+  {
+    id: 'gaps', kind: 'info', graphic: 'radarBalanced',
+    title: 'Your plan trains the gaps first',
+    why: 'Weekly sets shift towards your weakest zones until your shape evens out.',
   },
   {
     id: 'activity', kind: 'single', key: 'activity',
@@ -90,7 +105,6 @@ export const STEPS: Step[] = [
   },
   { id: 'summary', kind: 'summary' },
   { id: 'name', kind: 'name' },
-  { id: 'scan', kind: 'scan' },
 ];
 
 export const stepIndex = (id: string) => STEPS.findIndex((s) => s.id === id);

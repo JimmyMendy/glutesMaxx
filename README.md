@@ -28,5 +28,6 @@ Clickable prototypes live in `prototypes/`. Open them in a browser:
 
 ## Status
 
-- Done: theme, welcome screen and the onboarding quiz (goal, age, height and weight, training, activity, blockers, where you train, plan summary, name).
-- Next: glute map and radar graphics, the two-photo scan, results teaser, plan builder and paywall (RevenueCat).
+- Done: the full onboarding. Welcome, quiz with glute map and radar screens, two-photo scan (camera or photo library), analysis, weakest-zone teaser, 12-week projection, plan builder, plan ready and paywall with a 3-day trial.
+- Placeholders: scan scores come from `placeholderScan` in `src/lib/scores.ts` until the AI scoring backend exists, and the paywall isn't connected to the App Store yet (RevenueCat is next).
+- Next: AI scoring backend, RevenueCat purchases, then the main app tabs (Today, Train, Progress, Eat, Me).
