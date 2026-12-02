@@ -1,12 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { AppText, OptionCard, PrimaryButton, SecondaryButton, StepScreen, Stepper } from '@/components/ui';
+import { GluteMap, Radar } from '@/components/graphics';
+import { AppText, OptionCard, PrimaryButton, StepScreen, Stepper } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
-import { useAnswers, type Answers } from '@/features/onboarding/answers';
+import { planFrom, useAnswers, type Answers } from '@/features/onboarding/answers';
 import { canContinue, STEPS, stepIndex, type Step } from '@/features/onboarding/steps';
 import { useTheme } from '@/hooks/use-theme';
-import { cmToFeetInches, computePlan, kgToLb, type Frequency, type Goal, type Place } from '@/lib/plan';
+import { cmToFeetInches, kgToLb } from '@/lib/plan';
 
 export default function OnboardingStep() {
   const { step: id } = useLocalSearchParams<{ step: string }>();
@@ -25,19 +26,14 @@ export default function OnboardingStep() {
   const next = STEPS[i + 1];
   const goNext = () => {
     if (next) router.push({ pathname: '/onboarding/[step]', params: { step: next.id } });
+    else router.push('/onboarding/scan-intro');
   };
 
   return (
     <StepScreen
       progress={(i + 1) / STEPS.length}
       onBack={() => router.back()}
-      footer={
-        step.kind === 'scan' ? (
-          <SecondaryButton label="Back to start" onPress={() => router.dismissTo('/')} />
-        ) : (
-          <PrimaryButton label="Continue" disabled={!canContinue(step, answers)} onPress={goNext} />
-        )
-      }>
+      footer={<PrimaryButton label="Continue" disabled={!canContinue(step, answers)} onPress={goNext} />}>
       <StepBody step={step} answers={answers} update={update} onSubmit={goNext} />
     </StepScreen>
   );
@@ -74,6 +70,22 @@ function StepBody({
         </>
       );
     }
+    case 'info':
+      return (
+        <>
+          <AppText variant="title">{step.title}</AppText>
+          <AppText variant="secondary" style={styles.why}>{step.why}</AppText>
+          <View style={styles.graphic}>
+            {step.graphic === 'map' ? (
+              <GluteMap weak="side" labels />
+            ) : step.graphic === 'radarWeak' ? (
+              <Radar values={[0.85, 0.38, 0.6, 0.8, 0.45, 0.7]} color={c.accent} label="Uneven glute profile with a weak side glute and symmetry" />
+            ) : (
+              <Radar values={[0.9, 0.86, 0.88, 0.9, 0.85, 0.87]} color={c.blush} label="Balanced glute profile after targeted training" />
+            )}
+          </View>
+        </>
+      );
     case 'age':
       return (
         <>
@@ -127,15 +139,7 @@ function StepBody({
       );
     }
     case 'summary': {
-      const plan = computePlan({
-        goal: (answers.goal ?? 'lift') as Goal,
-        age: answers.age,
-        heightCm: answers.heightCm,
-        weightKg: answers.weightKg,
-        activity: Number(answers.activity ?? 1.375),
-        frequency: (answers.frequency ?? '2') as Frequency,
-        place: (answers.place ?? 'gym') as Place,
-      });
+      const plan = planFrom(answers);
       const grow = answers.goal === 'grow';
       const items = [
         [grow ? 'Calories set for growth' : 'Calories set for your goal', `${plan.calories.toLocaleString()} calories and ${plan.proteinG} g protein a day.`],
@@ -182,21 +186,13 @@ function StepBody({
           />
         </>
       );
-    case 'scan':
-      return (
-        <>
-          <AppText variant="title">{answers.name.trim() || 'You'}, the scan comes next</AppText>
-          <AppText variant="secondary" style={styles.why}>
-            This is where the two-photo glute scan, your results, the plan builder and the paywall will go. They're the next part to build.
-          </AppText>
-        </>
-      );
   }
 }
 
 const styles = StyleSheet.create({
   why: { marginBottom: Spacing.md },
   options: { gap: 10 },
+  graphic: { width: '100%', maxWidth: 340, alignSelf: 'center', marginTop: Spacing.md },
   seg: { flexDirection: 'row', alignSelf: 'center', borderWidth: 1.5, borderRadius: Radius.pill, padding: 3 },
   segBtn: { minHeight: 40, paddingHorizontal: 18, borderRadius: Radius.pill, justifyContent: 'center' },
   summaryRow: { flexDirection: 'row', gap: 14, paddingVertical: 6 },
